@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dear Claw PH | Catch a Little Joy</title>
+  <meta name="description" content="Dear Claw PH: claw machine rentals for events in Puerto Princesa City, Palawan." />
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* colors and fonts */
+    :root {
+      --cream: #F8EEE8;
+      --blush: #E9A5A8;
+      --soft:  #F5D5D3;
+      --choc:  #573528;
+      --gold:  #D5B17A;
+      --white: #FFFFFF;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    /* reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      color: var(--choc);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* page layout: everything centered in one column */
+    .intro {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px 16px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 8%, var(--soft) 0, transparent 45%),
+        radial-gradient(circle at 88% 92%, #F9E3D6 0, transparent 45%),
+        var(--cream);
+    }
+    .intro__head, .intro__stage, .intro__actions { position: relative; z-index: 2; }
+    .intro__actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+    /* logo and text */
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand__logo { width: 40px; height: 40px; }
+    .brand__name {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .brand__name em { font-style: normal; color: #C9777C; }
+
+    .tagline {
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-weight: 600;
+      font-size: clamp(1.5rem, 5vw, 2.6rem);
+      margin-top: 6px;
+    }
+    .tagline::after {
+      content: "";
+      display: block;
+      width: 90px;
+      height: 4px;
+      border-radius: 4px;
+      background: var(--gold);
+      margin: 8px auto 0;
+    }
+
+    .lede { margin-top: 10px; line-height: 1.5; font-size: 1rem; }
+
+    /* button */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--choc);
+      background: var(--blush);
+      border: none;
+      border-radius: 999px;
+      padding: 15px 38px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #CF868A, 0 14px 22px rgba(87, 53, 40, .18);
+      transition: transform .15s ease, box-shadow .15s ease, background .2s;
+    }
+    .btn:hover  { transform: translateY(-2px); background: #EDB0B3; }
+    .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #CF868A, 0 6px 10px rgba(87, 53, 40, .18); }
+    .btn:disabled { cursor: default; opacity: .75; transform: none; }
+    .btn:focus-visible { outline: 3px solid var(--choc); outline-offset: 4px; }
+
+    .location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, .7);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: .85rem;
+      font-weight: 600;
+    }
+
+    /* floating hearts and stars in the background */
+    .floaters { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+    .floaters span {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      font-size: var(--s);
+      color: var(--c);
+      opacity: .55;
+      animation: drift var(--d) ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      from { transform: translateY(0) rotate(-6deg); }
+      to   { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    /* claw machine (smaller size) */
+    .intro__stage {
+      display: flex;
+      justify-content: center;
+      transition: transform .9s ease, opacity .9s ease;
+    }
+    .machine {
+      height: min(40svh, 380px);
+      width: auto;
+      aspect-ratio: 400 / 560;
+      filter: drop-shadow(0 16px 18px rgba(87, 53, 40, .22));
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-5px); }
+    }
+    .is-playing .machine { animation: none; }
+
+    .plush { filter: drop-shadow(0 1.5px 1px rgba(87, 53, 40, .28)); }
+
+    /* joystick */
+    #stick { transform-origin: 110px 452px; transition: transform .25s ease; }
+
+    /* play button pressed */
+    .btn-cap { transform-box: fill-box; transform-origin: center; transition: transform .15s ease; }
+    .is-playing .btn-cap { transform: scale(.85); }
+
+    /* blinking lights */
+    .dot { fill: #F3E3C1; }
+    .is-playing .dot { fill: #FFF3C4; animation: blink .55s ease-in-out infinite alternate; }
+    .is-playing .dot:nth-child(odd) { animation-delay: .27s; }
+    @keyframes blink { from { opacity: .35; } to { opacity: 1; } }
+
+    /* sparkles inside the machine */
+    .fx {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: fxPop 1.3s ease-out forwards;
+    }
+    @keyframes fxPop {
+      0%   { transform: translate(0, 0) scale(.2) rotate(0); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(var(--rot)); opacity: 0; }
+    }
+
+    /* hearts that float up */
+    .rise {
+      position: absolute;
+      bottom: 12%;
+      left: var(--l);
+      font-size: var(--s);
+      color: var(--c);
+      pointer-events: none;
+      animation: rise 2.4s ease-out forwards;
+    }
+    @keyframes rise {
+      0%   { transform: translateY(0) scale(.4); opacity: 0; }
+      15%  { opacity: 1; }
+      100% { transform: translateY(-260px) scale(1.1); opacity: 0; }
+    }
+
+    /* message after the catch */
+    .toast {
+      position: absolute;
+      top: 44%;
+      left: 50%;
+      width: max-content;
+      max-width: 90vw;
+      transform: translate(-50%, -50%) scale(.6);
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 4vw, 1.4rem);
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 14px 24px;
+      box-shadow: 0 14px 30px rgba(87, 53, 40, .22);
+      transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), opacity .3s;
+      z-index: 5;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    .toast span { color: #D9777D; }
+
+    /* zoom out when leaving */
+    .is-leaving .intro__stage { transform: scale(1.35); opacity: 0; }
+
+    /* fade before going to the homepage */
+    .page-fade {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .8s ease;
+      z-index: 50;
+    }
+    .page-fade.on { opacity: 1; pointer-events: all; }
+
+    /* reduced motion: only hide the decorations, the claw still plays */
+    @media (prefers-reduced-motion: reduce) {
+      .floaters { display: none; }
+      .machine, .is-playing .dot { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="intro" id="intro">
+
+    <!-- background decorations -->
+    <div class="floaters" aria-hidden="true">
+      <span style="--x:6%;  --y:12%; --s:1.6rem; --c:#E9A5A8; --d:4s;">♥</span>
+      <span style="--x:20%; --y:78%; --s:1.2rem; --c:#D5B17A; --d:5s;">✦</span>
+      <span style="--x:44%; --y:6%;  --s:1.1rem; --c:#E9A5A8; --d:6s;">✧</span>
+      <span style="--x:92%; --y:14%; --s:1.5rem; --c:#D5B17A; --d:4.5s;">✦</span>
+      <span style="--x:80%; --y:82%; --s:1.8rem; --c:#E9A5A8; --d:5.5s;">♥</span>
+      <span style="--x:4%;  --y:52%; --s:1.1rem; --c:#D5B17A; --d:6.5s;">✧</span>
+      <span style="--x:55%; --y:92%; --s:1.2rem; --c:#E9A5A8; --d:4.2s;">♥</span>
+    </div>
+
+    <!-- logo, tagline, description -->
+    <header class="intro__head">
+      <div class="brand">
+        <!-- replace this svg with your logo later:
+             <img src="assets/logo/logo.png" alt="Dear Claw PH logo"> -->
+        <svg class="brand__logo" viewBox="0 0 48 48" role="img" aria-label="Dear Claw PH logo">
+          <circle cx="24" cy="24" r="22" fill="#F5D5D3" stroke="#D5B17A" stroke-width="2.5"/>
+          <path d="M24 6 V18" stroke="#573528" stroke-width="3" stroke-linecap="round"/>
+          <path d="M24 20 L15 28 Q12 34 18 37" fill="none" stroke="#573528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 20 L33 28 Q36 34 30 37" fill="none" stroke="#573528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="24" cy="20" r="4" fill="#E9A5A8" stroke="#573528" stroke-width="2"/>
+        </svg>
+        <h1 class="brand__name">Dear Claw <em>PH</em></h1>
+      </div>
+      <p class="tagline">Catch a Little Joy</p>
+      <p class="lede">Claw machine rentals for birthdays, parties, and special celebrations</p>
+    </header>
+
+    <!-- claw machine -->
+    <section class="intro__stage" id="stage" aria-label="Interactive claw machine">
+      <svg class="machine" id="machine" viewBox="0 0 400 560" role="img"
+           aria-label="A cute pink claw machine filled with plushies and teddy bears">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F4BBBE"/>
+            <stop offset="1" stop-color="#E3939A"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFF7F3"/>
+            <stop offset="1" stop-color="#F8DAD8"/>
+          </linearGradient>
+          <clipPath id="glassClip">
+            <rect x="44" y="92" width="312" height="290" rx="18"/>
+          </clipPath>
+
+          <!-- teddy bear -->
+          <g id="bear">
+            <circle cx="-14" cy="-35" r="7" fill="currentColor"/>
+            <circle cx="14"  cy="-35" r="7" fill="currentColor"/>
+            <circle cx="-14" cy="-35" r="3.5" fill="#F5D5D3"/>
+            <circle cx="14"  cy="-35" r="3.5" fill="#F5D5D3"/>
+            <circle cx="-11" cy="25" r="7.5" fill="currentColor"/>
+            <circle cx="11"  cy="25" r="7.5" fill="currentColor"/>
+            <ellipse cx="0" cy="10" rx="17" ry="18" fill="currentColor"/>
+            <ellipse cx="0" cy="12" rx="10" ry="11" fill="#F8EEE8" opacity=".85"/>
+            <circle cx="-19" cy="4" r="6.5" fill="currentColor"/>
+            <circle cx="19"  cy="4" r="6.5" fill="currentColor"/>
+            <circle cx="0" cy="-22" r="16" fill="currentColor"/>
+            <ellipse cx="0" cy="-17" rx="7" ry="5.5" fill="#F8EEE8"/>
+            <ellipse cx="0" cy="-19" rx="2.5" ry="1.8" fill="#573528"/>
+            <circle cx="-6" cy="-25" r="1.8" fill="#573528"/>
+            <circle cx="6"  cy="-25" r="1.8" fill="#573528"/>
+            <path d="M0 -5 L-9 -9 L-9 1 Z M0 -5 L9 -9 L9 1 Z" fill="#E9A5A8"/>
+            <circle cx="0" cy="-5" r="2.6" fill="#D5B17A"/>
+          </g>
+
+          <!-- bunny -->
+          <g id="bunny">
+            <ellipse cx="-8" cy="-34" rx="5" ry="12" fill="currentColor"/>
+            <ellipse cx="8"  cy="-34" rx="5" ry="12" fill="currentColor"/>
+            <ellipse cx="-8" cy="-34" rx="2.3" ry="8" fill="#F5D5D3"/>
+            <ellipse cx="8"  cy="-34" rx="2.3" ry="8" fill="#F5D5D3"/>
+            <ellipse cx="-9" cy="24" rx="7" ry="5" fill="currentColor"/>
+            <ellipse cx="9"  cy="24" rx="7" ry="5" fill="currentColor"/>
+            <ellipse cx="0" cy="8" rx="15" ry="16" fill="currentColor"/>
+            <circle cx="0" cy="-16" r="14" fill="currentColor"/>
+            <circle cx="-5" cy="-18" r="1.7" fill="#573528"/>
+            <circle cx="5"  cy="-18" r="1.7" fill="#573528"/>
+            <ellipse cx="0" cy="-13" rx="2.2" ry="1.6" fill="#E9A5A8"/>
+            <circle cx="-8" cy="-12" r="2.6" fill="#E9A5A8" opacity=".5"/>
+            <circle cx="8"  cy="-12" r="2.6" fill="#E9A5A8" opacity=".5"/>
+          </g>
+
+          <!-- heart plush -->
+          <g id="heartToy">
+            <path d="M0 22 C-30 0 -26 -22 -10 -22 C-4 -22 0 -17 0 -13 C0 -17 4 -22 10 -22 C26 -22 30 0 0 22 Z" fill="currentColor"/>
+            <circle cx="-7" cy="-2" r="1.8" fill="#573528"/>
+            <circle cx="7"  cy="-2" r="1.8" fill="#573528"/>
+            <path d="M-3 3 Q0 6 3 3" fill="none" stroke="#573528" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- star plush -->
+          <g id="starToy">
+            <polygon points="0,-24 6.5,-8.9 22.8,-7.4 10.5,3.4 14.1,19.4 0,11 -14.1,19.4 -10.5,3.4 -22.8,-7.4 -6.5,-8.9"
+                     fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="-5" cy="-1" r="1.7" fill="#573528"/>
+            <circle cx="5"  cy="-1" r="1.7" fill="#573528"/>
+            <path d="M-2.5 3 Q0 5.5 2.5 3" fill="none" stroke="#573528" stroke-width="1.4" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <!-- machine body -->
+        <rect x="26" y="538" width="64" height="14" rx="7" fill="#C9777C"/>
+        <rect x="310" y="538" width="64" height="14" rx="7" fill="#C9777C"/>
+        <rect x="20" y="20" width="360" height="520" rx="38" fill="url(#bodyGrad)"/>
+        <rect x="30" y="29" width="340" height="502" rx="30" fill="none" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
+
+        <!-- top lights -->
+        <g id="dots">
+          <circle class="dot" cx="76"  cy="28" r="3.5"/>
+          <circle class="dot" cx="107" cy="28" r="3.5"/>
+          <circle class="dot" cx="138" cy="28" r="3.5"/>
+          <circle class="dot" cx="169" cy="28" r="3.5"/>
+          <circle class="dot" cx="200" cy="28" r="3.5"/>
+          <circle class="dot" cx="231" cy="28" r="3.5"/>
+          <circle class="dot" cx="262" cy="28" r="3.5"/>
+          <circle class="dot" cx="293" cy="28" r="3.5"/>
+          <circle class="dot" cx="324" cy="28" r="3.5"/>
+        </g>
+
+        <!-- sign -->
+        <rect x="64" y="38" width="272" height="42" rx="14" fill="#F8EEE8" stroke="#D5B17A" stroke-width="2.5"/>
+        <text x="200" y="66" text-anchor="middle" font-family="'Playfair Display', Georgia, serif"
+              font-size="21" font-weight="700" fill="#573528">Dear Claw PH</text>
+
+        <!-- glass box -->
+        <g clip-path="url(#glassClip)">
+          <rect x="44" y="92" width="312" height="290" fill="url(#glassGrad)"/>
+          <text x="70"  y="150" font-size="14" fill="#FFFFFF" opacity=".9">✦</text>
+          <text x="318" y="140" font-size="12" fill="#D5B17A" opacity=".8">✦</text>
+          <text x="300" y="200" font-size="16" fill="#E9A5A8" opacity=".6">♥</text>
+          <text x="92"  y="215" font-size="12" fill="#E9A5A8" opacity=".6">♥</text>
+          <text x="180" y="170" font-size="11" fill="#FFFFFF" opacity=".9">✧</text>
+
+          <!-- floor -->
+          <rect x="44" y="350" width="312" height="32" fill="#F2C3C2"/>
+          <rect x="44" y="350" width="312" height="4" fill="#E9A5A8" opacity=".6"/>
+
+          <!-- toys on the floor (left corner is empty on purpose) -->
+          <use class="plush" href="#bunny"    transform="translate(112 321)"           style="color:#FFFFFF"/>
+          <use class="plush" href="#heartToy" transform="translate(156 328)"           style="color:#E9A5A8"/>
+          <use class="plush" href="#bear"     transform="translate(198 320) scale(.9)" style="color:#F5D5D3"/>
+          <use class="plush" href="#bunny"    transform="translate(228 326) scale(.8)" style="color:#F8EEE8"/>
+          <use class="plush" href="#starToy"  transform="translate(318 328)"           style="color:#D5B17A"/>
+          <use class="plush" href="#bear"     transform="translate(338 326) scale(.75)" style="color:#C9967A"/>
+
+          <!-- the bear the claw will catch -->
+          <g id="targetBear" transform="translate(270 318)">
+            <use class="plush" href="#bear" style="color:#B98B73"/>
+          </g>
+
+          <!-- top rail -->
+          <rect x="44" y="94" width="312" height="10" fill="#D5B17A"/>
+
+          <!-- the claw -->
+          <g id="claw" transform="translate(80 0)">
+            <rect x="-17" y="91" width="34" height="17" rx="7" fill="#E9A5A8" stroke="#D5B17A" stroke-width="2"/>
+            <line id="rope" x1="0" y1="104" x2="0" y2="126" stroke="#573528" stroke-width="3" stroke-linecap="round"/>
+            <g id="clawHead" transform="translate(0 126)">
+              <g id="armL" transform="rotate(25)">
+                <path d="M0 0 L-18 20 Q-26 36 -10 46" fill="none" stroke="#C9A063" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g id="armR" transform="rotate(-25)">
+                <path d="M0 0 L18 20 Q26 36 10 46" fill="none" stroke="#C9A063" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <circle r="9" fill="#D5B17A" stroke="#573528" stroke-width="2"/>
+              <circle r="3" fill="#573528"/>
+            </g>
+          </g>
+
+          <!-- sparkles are added here by the script -->
+          <g id="fx"></g>
+
+          <!-- glass shine -->
+          <path d="M58 98 L142 98 L96 382 L58 382 Z" fill="#FFFFFF" opacity=".16"/>
+        </g>
+
+        <!-- glass frame -->
+        <rect x="44" y="92" width="312" height="290" rx="18" fill="none" stroke="#D5B17A" stroke-width="4"/>
+
+        <!-- control panel -->
+        <rect x="44" y="394" width="312" height="94" rx="20" fill="#F5D5D3" stroke="#D5B17A" stroke-width="2"/>
+
+        <!-- joystick -->
+        <ellipse cx="110" cy="458" rx="24" ry="8" fill="#D5B17A"/>
+        <g id="stick">
+          <line x1="110" y1="456" x2="110" y2="426" stroke="#573528" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="422" r="11" fill="#E9A5A8" stroke="#FFFFFF" stroke-width="2.5"/>
+        </g>
+
+        <!-- play button -->
+        <circle cx="182" cy="446" r="19" fill="#F8EEE8" stroke="#D5B17A" stroke-width="4"/>
+        <circle class="btn-cap" cx="182" cy="446" r="12" fill="#E9A5A8"/>
+        <text x="182" y="480" text-anchor="middle" font-size="9" font-weight="800" fill="#573528" font-family="Nunito, sans-serif" letter-spacing="1">PLAY</text>
+
+        <!-- prize chute -->
+        <rect x="244" y="414" width="92" height="58" rx="12" fill="#7A5444"/>
+        <rect x="252" y="422" width="76" height="42" rx="8" fill="#573528"/>
+        <text x="290" y="448" text-anchor="middle" font-size="9" font-weight="800" fill="#F5D5D3" font-family="Nunito, sans-serif" letter-spacing="1.5">PRIZE</text>
+
+        <text x="200" y="516" text-anchor="middle" font-size="14" fill="#FFFFFF" opacity=".85">♥ ♥ ♥</text>
+      </svg>
+
+      <!-- message after the catch -->
+      <div class="toast" id="toast" role="status" aria-live="polite"><span>♥</span> You caught a little joy! <span>♥</span></div>
+    </section>
+
+    <!-- button and location -->
+    <div class="intro__actions">
+      <button class="btn" id="enterBtn" type="button">Enter Shop</button>
+      <p class="location"><span aria-hidden="true">📍</span> Puerto Princesa City</p>
+    </div>
+  </main>
+
+  <!-- fade layer used when leaving the page -->
+  <div class="page-fade" id="pageFade" aria-hidden="true"></div>
+
+  <script>
+    // settings you can change
+    const HOME_PAGE   = 'home.html';  // page to open after the animation
+    const START_X     = 80;           // claw starting position
+    const MISS_X      = 170;          // where the claw tries first (and misses)
+    const BEAR_X      = 270;          // bear position
+    const BEAR_Y      = 318;          // bear height on the floor
+    const DROP_X      = 72;           // corner where the claw drops the bear
+    const LEN_REST    = 22;           // rope length when the claw is up
+    const LEN_MISS    = 135;          // rope length on the missed try
+    const LEN_DOWN    = 158;          // rope length when the claw reaches the bear
+    const BEAR_OFFSET = 56;           // distance between claw head and bear
+    const RAIL_Y      = 104;          // where the rope starts
+    const ARM_OPEN    = 25;           // arm angle when open
+    const ARM_CLOSED  = -3;           // arm angle when closed
+
+    // get the page elements
+    const $ = (id) => document.getElementById(id);
+    const intro    = $('intro');
+    const stage    = $('stage');
+    const clawEl   = $('claw');
+    const ropeEl   = $('rope');
+    const headEl   = $('clawHead');
+    const armL     = $('armL');
+    const armR     = $('armR');
+    const bearEl   = $('targetBear');
+    const stickEl  = $('stick');
+    const fxEl     = $('fx');
+    const toastEl  = $('toast');
+    const fadeEl   = $('pageFade');
+    const enterBtn = $('enterBtn');
+
+    // current values (the render function reads these)
+    const S = {
+      x: START_X, len: LEN_REST, arm: ARM_OPEN,
+      holding: false,
+      bx: BEAR_X, by: BEAR_Y   // bear position when it is not held
+    };
+
+    // update the drawing based on the values in S
+    function render() {
+      clawEl.setAttribute('transform', 'translate(' + S.x + ' 0)');
+      ropeEl.setAttribute('y2', RAIL_Y + S.len);
+      headEl.setAttribute('transform', 'translate(0 ' + (RAIL_Y + S.len) + ')');
+      armL.setAttribute('transform', 'rotate(' + S.arm + ')');
+      armR.setAttribute('transform', 'rotate(' + (-S.arm) + ')');
+
+      // the bear follows the claw while it is held
+      if (S.holding) {
+        bearEl.setAttribute('transform', 'translate(' + S.x + ' ' + (RAIL_Y + S.len + BEAR_OFFSET) + ')');
+      } else {
+        bearEl.setAttribute('transform', 'translate(' + S.bx + ' ' + S.by + ')');
+      }
+    }
+
+    // wait for some time
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    // smooth easing
+    function ease(t) {
+      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    }
+
+    // change one value in S slowly (use it with await)
+    function tween(key, to, ms) {
+      return new Promise((resolve) => {
+        const from = S[key];
+        const start = performance.now();
+
+        function step(now) {
+          const t = Math.min((now - start) / ms, 1);
+          S[key] = from + (to - from) * ease(t);
+          render();
+          if (t < 1) {
+            requestAnimationFrame(step);
+          } else {
+            resolve();
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // tilt the joystick
+    function tiltStick(deg) {
+      stickEl.style.transform = 'rotate(' + deg + 'deg)';
+    }
+
+    // zoom out, fade, then open the homepage
+    function goHome() {
+      intro.classList.add('is-leaving');
+      fadeEl.classList.add('on');
+      setTimeout(() => { window.location.href = HOME_PAGE; }, 900);
+    }
+
+    // sparkles and hearts inside the machine
+    function burst(cx, cy) {
+      const symbols = ['✦', '♥', '✧', '♥', '✦'];
+      const colors  = ['#E9A5A8', '#D5B17A', '#FFFFFF', '#E9A5A8', '#D5B17A'];
+
+      for (let i = 0; i < 18; i++) {
+        const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 40 + Math.random() * 60;
+
+        t.setAttribute('x', cx);
+        t.setAttribute('y', cy);
+        t.setAttribute('font-size', 12 + Math.random() * 12);
+        t.setAttribute('fill', colors[i % colors.length]);
+        t.setAttribute('text-anchor', 'middle');
+        t.textContent = symbols[i % symbols.length];
+        t.setAttribute('class', 'fx');
+        t.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        t.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+        t.style.setProperty('--rot', (Math.random() * 240 - 120) + 'deg');
+        fxEl.appendChild(t);
+      }
+    }
+
+    // hearts floating up in front of the machine
+    function risingHearts() {
+      const colors = ['#E9A5A8', '#D9777D', '#D5B17A'];
+      for (let i = 0; i < 12; i++) {
+        const h = document.createElement('span');
+        h.className = 'rise';
+        h.textContent = '♥';
+        h.setAttribute('aria-hidden', 'true');
+        h.style.setProperty('--l', (10 + Math.random() * 80) + '%');
+        h.style.setProperty('--s', (1 + Math.random() * 1.2) + 'rem');
+        h.style.setProperty('--c', colors[i % colors.length]);
+        h.style.animationDelay = (Math.random() * 0.7) + 's';
+        stage.appendChild(h);
+        setTimeout(() => h.remove(), 3500);
+      }
+    }
+
+    // the whole claw game
+    let playing = false;
+
+    async function playGame() {
+      if (playing) return;
+      playing = true;
+
+      enterBtn.disabled = true;
+      enterBtn.textContent = 'Wait...';
+      intro.classList.add('is-playing');
+
+      // safety: always go to the homepage even if something fails
+      const safety = setTimeout(goHome, 20000);
+
+      try {
+        // 1. machine starts, lights blink
+        await wait(250);
+
+        // 2. first try: move over the toys, go down, close, miss
+        tiltStick(25);
+        await tween('x', MISS_X, 250);
+        tiltStick(0);
+        await wait(75);
+        await tween('len', LEN_MISS, 175);
+        await wait(35);
+        await tween('arm', ARM_CLOSED, 100);
+        await wait(75);
+        await tween('arm', ARM_OPEN, 85);
+        await tween('len', LEN_REST, 275);
+        await wait(75);
+
+        // 3. second try: move to the bear
+        tiltStick(25);
+        await tween('x', BEAR_X, 250);
+        tiltStick(0);
+        await wait(75);
+
+        // 4. go down, grab the bear
+        await tween('len', LEN_DOWN, 250);
+        await wait(75);
+        await tween('arm', ARM_CLOSED, 140);
+        S.holding = true;
+        await wait(75);
+
+        // 5. lift the bear
+        await tween('len', LEN_REST, 250);
+        await wait(75);
+
+        // 6. carry it to the corner
+        tiltStick(-25);
+        await tween('x', DROP_X, 250);
+        tiltStick(0);
+        await wait(75);
+
+        // 7. let go, the bear falls and bounces
+        S.bx = S.x;
+        S.by = RAIL_Y + S.len + BEAR_OFFSET;
+        S.holding = false;
+        tween('arm', ARM_OPEN, 75);
+        await tween('by', BEAR_Y, 175);
+        await tween('by', BEAR_Y - 14, 35);
+        await tween('by', BEAR_Y, 35);
+
+        // 8. celebration
+        burst(S.bx, BEAR_Y - 5);
+        risingHearts();
+        toastEl.classList.add('show');
+        await wait(500);
+      } catch (e) {
+        // if something goes wrong, just continue
+      }
+
+      clearTimeout(safety);
+      goHome();
+    }
+
+    // button click
+    enterBtn.addEventListener('click', playGame);
+
+    // show the first frame
+    render();
+  </script>
+</body>
+</html>

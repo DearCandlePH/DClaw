@@ -1,0 +1,45 @@
+/* tablet and up */
+@media (min-width: 640px) {
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .preview-grid { grid-template-columns: repeat(4, 1fr); }
+  .footer__grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+/* desktop */
+@media (min-width: 900px) {
+  .section { padding: 84px 0; }
+
+  /* navigation shows in a row */
+  .nav__toggle { display: none; }
+  .nav__menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  .nav__menu a { padding: 8px 12px; }
+  .nav__menu .btn { margin: 0 0 0 8px; padding: 9px 20px; }
+
+  /* hero: text on the left, machine on the right */
+  .hero { padding: 64px 0 84px; }
+  .hero__grid { grid-template-columns: 1.1fr .9fr; }
+  .hero__text { text-align: left; }
+  .hero__desc { margin-inline: 0; }
+  .hero__buttons { justify-content: flex-start; }
+  .hero__machine { width: 340px; }
+
+  .about { grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* small phones */
+@media (max-width: 380px) {
+  .nav__name { font-size: 1.1rem; }
+  .btn { padding: 12px 22px; font-size: .88rem; }
+  .package__price { font-size: 1.9rem; }
+}

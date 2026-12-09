@@ -1,0 +1,41 @@
+/* items fade in when you scroll to them */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* the whole page fades in */
+body { animation: pageIn .6s ease; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* claw in the hero moves up and down */
+.hero__claw { animation: clawMove 4s ease-in-out infinite; }
+@keyframes clawMove {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(26px); }
+}
+
+.hero__machine { animation: float 4s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+/* hearts and stars */
+.deco { animation: twinkle 3.5s ease-in-out infinite alternate; }
+.deco--2 { animation-delay: .8s; }
+.deco--3 { animation-delay: 1.4s; }
+.deco--4 { animation-delay: 2s; }
+@keyframes twinkle {
+  from { transform: translateY(0) rotate(-8deg); opacity: .5; }
+  to   { transform: translateY(-12px) rotate(8deg); opacity: 1; }
+}
+
+/* less motion for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .hero__claw, .hero__machine, .deco { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
