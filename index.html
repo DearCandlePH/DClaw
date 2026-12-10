@@ -616,58 +616,58 @@
 
       try {
         // 1. machine starts, lights blink
-        await wait(250);
+        await wait(100);
 
         // 2. first try: move over the toys, go down, close, miss
         tiltStick(25);
-        await tween('x', MISS_X, 250);
+        await tween('x', MISS_X, 100);
         tiltStick(0);
-        await wait(75);
-        await tween('len', LEN_MISS, 175);
-        await wait(35);
-        await tween('arm', ARM_CLOSED, 100);
-        await wait(75);
-        await tween('arm', ARM_OPEN, 85);
-        await tween('len', LEN_REST, 275);
-        await wait(75);
+        await wait(25);
+        await tween('len', LEN_MISS, 75);
+        await wait(25);
+        await tween('arm', ARM_CLOSED, 75);
+        await wait(25);
+        await tween('arm', ARM_OPEN, 75);
+        await tween('len', LEN_REST, 75);
+        await wait(25);
 
         // 3. second try: move to the bear
         tiltStick(25);
-        await tween('x', BEAR_X, 250);
+        await tween('x', BEAR_X, 100);
         tiltStick(0);
-        await wait(75);
+        await wait(25);
 
         // 4. go down, grab the bear
-        await tween('len', LEN_DOWN, 250);
-        await wait(75);
-        await tween('arm', ARM_CLOSED, 140);
+        await tween('len', LEN_DOWN, 75);
+        await wait(25);
+        await tween('arm', ARM_CLOSED, 75);
         S.holding = true;
-        await wait(75);
+        await wait(25);
 
         // 5. lift the bear
-        await tween('len', LEN_REST, 250);
-        await wait(75);
+        await tween('len', LEN_REST, 75);
+        await wait(25);
 
         // 6. carry it to the corner
         tiltStick(-25);
         await tween('x', DROP_X, 250);
         tiltStick(0);
-        await wait(75);
+        await wait(25);
 
         // 7. let go, the bear falls and bounces
         S.bx = S.x;
         S.by = RAIL_Y + S.len + BEAR_OFFSET;
         S.holding = false;
         tween('arm', ARM_OPEN, 75);
-        await tween('by', BEAR_Y, 175);
-        await tween('by', BEAR_Y - 14, 35);
-        await tween('by', BEAR_Y, 35);
+        await tween('by', BEAR_Y, 100);
+        await tween('by', BEAR_Y - 14, 25);
+        await tween('by', BEAR_Y, 25);
 
         // 8. celebration
-        burst(S.bx, BEAR_Y - 5);
+        burst(S.bx, BEAR_Y - 2);
         risingHearts();
         toastEl.classList.add('show');
-        await wait(500);
+        await wait(150);
       } catch (e) {
         // if something goes wrong, just continue
       }

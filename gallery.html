@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery | Dear Claw PH</title>
+  <meta name="description" content="Photos of Dear Claw PH claw machines, event setups, prizes, and previous events in Puerto Princesa City." />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__brand" href="home.html">Dear Claw <span>PH</span></a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login / Register</a></li>
+        <li><a class="btn btn--small" href="booking.html">Book Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Gallery</p>
+        <h1>Our work</h1>
+        <p>A look at our claw machines, event setups, prizes, and past events. Click a photo to view it larger.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+
+        <div class="filters" role="group" aria-label="Filter photos">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter" type="button" data-filter="machines" aria-pressed="false">Our Claw Machines</button>
+          <button class="filter" type="button" data-filter="setups" aria-pressed="false">Event Setups</button>
+          <button class="filter" type="button" data-filter="prizes" aria-pressed="false">Plushies and Prizes</button>
+          <button class="filter" type="button" data-filter="events" aria-pressed="false">Previous Events</button>
+        </div>
+
+        <!-- to use a real photo, replace the div inside a tile with:
+             <img class="tile__media" src="assets/images/gallery/machine-1.jpg" alt="Describe the photo">
+             keep data-category and data-caption on the button -->
+        <div class="gallery" id="gallery">
+
+          <button class="tile" type="button" data-category="machines" data-caption="Our claw machine 1">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Our claw machine 1</span>
+          </button>
+          <button class="tile" type="button" data-category="setups" data-caption="Event setup 1">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Event setup 1</span>
+          </button>
+          <button class="tile" type="button" data-category="prizes" data-caption="Plushies and prizes 1">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Plushies and prizes 1</span>
+          </button>
+          <button class="tile" type="button" data-category="events" data-caption="Previous event 1">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Previous event 1</span>
+          </button>
+
+          <button class="tile" type="button" data-category="machines" data-caption="Our claw machine 2">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Our claw machine 2</span>
+          </button>
+          <button class="tile" type="button" data-category="setups" data-caption="Event setup 2">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Event setup 2</span>
+          </button>
+          <button class="tile" type="button" data-category="prizes" data-caption="Plushies and prizes 2">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Plushies and prizes 2</span>
+          </button>
+          <button class="tile" type="button" data-category="events" data-caption="Previous event 2">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Previous event 2</span>
+          </button>
+
+          <button class="tile" type="button" data-category="machines" data-caption="Our claw machine 3">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Our claw machine 3</span>
+          </button>
+          <button class="tile" type="button" data-category="setups" data-caption="Event setup 3">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Event setup 3</span>
+          </button>
+          <button class="tile" type="button" data-category="prizes" data-caption="Plushies and prizes 3">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Plushies and prizes 3</span>
+          </button>
+          <button class="tile" type="button" data-category="events" data-caption="Previous event 3">
+            <div class="tile__media ph" data-label="Photo"></div><span class="tile__label">Previous event 3</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- photo viewer -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+    <button class="lightbox__close" id="lbClose" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox__nav lightbox__prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure class="lightbox__figure">
+      <div id="lbMedia"></div>
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lightbox__nav lightbox__next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Dear Claw <span>PH</span></p>
+        <p class="footer__small">Claw machine rentals for events in Puerto Princesa City, Palawan.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Dear Claw PH</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

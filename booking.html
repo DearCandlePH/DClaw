@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Your Event | Dear Claw PH</title>
+  <meta name="description" content="Send a booking request for a Dear Claw PH claw machine rental in Puerto Princesa City." />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__brand" href="home.html">Dear Claw <span>PH</span></a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login / Register</a></li>
+        <li><a class="btn btn--small" href="booking.html">Book Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Booking</p>
+        <h1>Book your event</h1>
+        <p>Send a booking request. We review every request before confirming a date.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container booking">
+
+        <p class="notice">Dear Claw PH currently accepts bookings within Puerto Princesa City only.</p>
+        <p class="notice notice--demo mt">Prototype: nothing is sent or saved yet, and the calendar uses sample availability.</p>
+
+        <!-- booking form -->
+        <form id="bookingForm" class="form mt" novalidate>
+
+          <!-- 1. package -->
+          <fieldset class="form-block">
+            <legend class="form-block__title">1. Package</legend>
+            <div class="choice-grid">
+              <label class="choice">
+                <input type="radio" name="package" value="tiny-treat" />
+                <span class="choice__box">
+                  <span><span class="choice__name">Tiny Treat</span><span class="choice__meta">20 assorted prizes</span></span>
+                  <span class="choice__price">₱2,500</span>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="package" value="sweet-treat" />
+                <span class="choice__box">
+                  <span><span class="choice__name">Sweet Treat</span><span class="choice__meta">40 assorted prizes &middot; Most popular</span></span>
+                  <span class="choice__price">₱3,500</span>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="package" value="party-treat" />
+                <span class="choice__box">
+                  <span><span class="choice__name">Party Treat</span><span class="choice__meta">60 assorted prizes</span></span>
+                  <span class="choice__price">₱4,500</span>
+                </span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="package" value="little-treat" />
+                <span class="choice__box">
+                  <span><span class="choice__name">Little Treat</span><span class="choice__meta">Bring your own prizes</span></span>
+                  <span class="choice__price">₱2,000</span>
+                </span>
+              </label>
+            </div>
+            <p class="error" id="packageError" role="alert"></p>
+          </fieldset>
+
+          <!-- 2. date and time -->
+          <fieldset class="form-block">
+            <legend class="form-block__title">2. Date and time</legend>
+            <div class="datetime">
+
+              <div class="calendar">
+                <div class="cal__head">
+                  <button class="cal__nav" id="calPrev" type="button" aria-label="Previous month">&#8249;</button>
+                  <p class="cal__title" id="calTitle" aria-live="polite"></p>
+                  <button class="cal__nav" id="calNext" type="button" aria-label="Next month">&#8250;</button>
+                </div>
+                <div class="cal__grid" id="calGrid"></div>
+                <ul class="cal-key">
+                  <li class="cal-key__item cal-key__item--available">Available</li>
+                  <li class="cal-key__item cal-key__item--unavailable">Unavailable</li>
+                  <li class="cal-key__item cal-key__item--selected">Selected</li>
+                </ul>
+              </div>
+
+              <div>
+                <p class="label">Selected date</p>
+                <p class="datetime__value" id="dateText">No date selected</p>
+                <input type="hidden" id="eventDate" name="eventDate" />
+
+                <div class="field mt">
+                  <label for="eventTime">Preferred event time</label>
+                  <select id="eventTime" name="eventTime" aria-describedby="eventTimeError">
+                    <option value="">Select a time</option>
+                    <option>8:00 AM</option>
+                    <option>9:00 AM</option>
+                    <option>10:00 AM</option>
+                    <option>11:00 AM</option>
+                    <option>12:00 PM</option>
+                    <option>1:00 PM</option>
+                    <option>2:00 PM</option>
+                    <option>3:00 PM</option>
+                    <option>4:00 PM</option>
+                    <option>5:00 PM</option>
+                    <option>6:00 PM</option>
+                  </select>
+                  <p class="error" id="eventTimeError"></p>
+                  <p class="hint">Every package includes 4 hours of play.</p>
+                </div>
+              </div>
+            </div>
+            <p class="error" id="eventDateError" role="alert"></p>
+          </fieldset>
+
+          <!-- 3. your details -->
+          <fieldset class="form-block">
+            <legend class="form-block__title">3. Your details</legend>
+            <div class="form-fields">
+              <div class="field">
+                <label for="fullName">Complete name</label>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" aria-describedby="fullNameError" />
+                <p class="error" id="fullNameError"></p>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="email">Email address</label>
+                  <input id="email" name="email" type="email" autocomplete="email" aria-describedby="emailError" />
+                  <p class="error" id="emailError"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Contact number</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" aria-describedby="phoneError" />
+                  <p class="error" id="phoneError"></p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 4. event details -->
+          <fieldset class="form-block">
+            <legend class="form-block__title">4. Event details</legend>
+            <div class="form-fields">
+              <div class="form-row">
+                <div class="field">
+                  <label for="eventType">Type of event</label>
+                  <select id="eventType" name="eventType" aria-describedby="eventTypeError">
+                    <option value="">Select an event type</option>
+                    <option>Birthday</option>
+                    <option>Party</option>
+                    <option>Celebration</option>
+                    <option>Corporate event</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="error" id="eventTypeError"></p>
+                </div>
+                <div class="field">
+                  <label for="venue">Event venue</label>
+                  <input id="venue" name="venue" type="text" aria-describedby="venueError" />
+                  <p class="error" id="venueError"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="address">Complete address</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Street, Barangay, Puerto Princesa City" aria-describedby="addressError" />
+                <p class="error" id="addressError"></p>
+              </div>
+              <div class="field">
+                <label for="notes">Additional requests or notes (optional)</label>
+                <textarea id="notes" name="notes" rows="4" maxlength="500"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- confirm and submit -->
+          <div>
+            <label class="check">
+              <input type="checkbox" id="ack" name="ack" aria-describedby="ackError" />
+              <span>I understand this is a booking request. My date is confirmed only after Dear Claw PH reviews and accepts it.</span>
+            </label>
+            <p class="error" id="ackError"></p>
+          </div>
+
+          <div>
+            <button class="btn" type="submit">Submit Request</button>
+            <p class="hint mt">If your request is accepted, you will receive instructions to pay a 50% deposit. Your booking is confirmed once the payment is verified.</p>
+          </div>
+        </form>
+
+        <!-- request preview (shown after submitting) -->
+        <section class="success" id="successPanel" tabindex="-1" hidden>
+          <p class="eyebrow">Demo</p>
+          <h2 class="section-title">Request preview</h2>
+          <p class="mt">
+            This is a demo screen. Your request was not sent and nothing was saved, because the
+            booking system is not connected yet.
+          </p>
+          <dl class="info mt" id="summary"></dl>
+          <div class="success__actions">
+            <button class="btn btn--outline" id="editBtn" type="button">Edit Request</button>
+            <a class="btn" href="home.html">Back to Home</a>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Dear Claw <span>PH</span></p>
+        <p class="footer__small">Claw machine rentals for events in Puerto Princesa City, Palawan.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Dear Claw PH</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

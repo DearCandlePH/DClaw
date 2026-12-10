@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Packages | Dear Claw PH</title>
+  <meta name="description" content="Claw machine rental packages from Dear Claw PH: Tiny Treat, Sweet Treat, Party Treat, and Little Treat." />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__brand" href="home.html">Dear Claw <span>PH</span></a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login / Register</a></li>
+        <li><a class="btn btn--small" href="booking.html">Book Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Packages</p>
+        <h1>Rental packages</h1>
+        <p>Choose the package that fits your event. Every package includes a mini claw machine, 4 hours of play, and basic setup.</p>
+      </div>
+    </section>
+
+    <section class="section pkg-grid">
+      <div class="container">
+        <div class="grid grid--4">
+
+          <article class="package reveal" id="tiny-treat">
+            <h2 class="package__name">Tiny Treat</h2>
+            <p class="package__price">₱2,500</p>
+            <ul class="package__list">
+              <li>1 Mini Claw Machine</li>
+              <li>20 assorted prizes</li>
+              <li>Plushies, bricks &amp; keychains</li>
+              <li>4 hours of play</li>
+              <li>Basic setup</li>
+            </ul>
+            <div class="package__actions">
+              <a class="btn btn--block" href="booking.html?package=tiny-treat">Book This Package</a>
+            </div>
+          </article>
+
+          <article class="package package--popular reveal" id="sweet-treat">
+            <span class="package__tag">Most popular</span>
+            <h2 class="package__name">Sweet Treat</h2>
+            <p class="package__price">₱3,500</p>
+            <ul class="package__list">
+              <li>1 Mini Claw Machine</li>
+              <li>40 assorted prizes</li>
+              <li>Plushies, bricks &amp; keychains</li>
+              <li>4 hours of play</li>
+              <li>Basic setup</li>
+            </ul>
+            <div class="package__actions">
+              <a class="btn btn--block" href="booking.html?package=sweet-treat">Book This Package</a>
+            </div>
+          </article>
+
+          <article class="package reveal" id="party-treat">
+            <h2 class="package__name">Party Treat</h2>
+            <p class="package__price">₱4,500</p>
+            <ul class="package__list">
+              <li>1 Mini Claw Machine</li>
+              <li>60 assorted prizes</li>
+              <li>Plushies, bricks &amp; keychains</li>
+              <li>4 hours of play</li>
+              <li>Basic setup</li>
+            </ul>
+            <div class="package__actions">
+              <a class="btn btn--block" href="booking.html?package=party-treat">Book This Package</a>
+            </div>
+          </article>
+
+          <article class="package reveal" id="little-treat">
+            <h2 class="package__name">Little Treat</h2>
+            <p class="package__price">₱2,000</p>
+            <p class="package__note">Bring Your Own Prizes</p>
+            <ul class="package__list">
+              <li>1 Mini Claw Machine</li>
+              <li>Client-provided prizes</li>
+              <li>4 hours of play</li>
+              <li>Basic setup</li>
+            </ul>
+            <div class="package__actions">
+              <a class="btn btn--block" href="booking.html?package=little-treat">Book This Package</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title">How booking works</h2>
+        </div>
+
+        <div class="grid grid--4">
+          <div class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Send a request</h3>
+            <p>Pick a package and a date, then fill in your event details.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">02</span>
+            <h3>We review it</h3>
+            <p>We check the date and details, then accept or decline your request.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Pay the deposit</h3>
+            <p>If accepted, you receive instructions to pay a 50% deposit.</p>
+          </div>
+          <div class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Booking confirmed</h3>
+            <p>Once we verify your payment, your booking is confirmed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="notice reveal">Dear Claw PH currently accepts bookings within Puerto Princesa City only.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Dear Claw <span>PH</span></p>
+        <p class="footer__small">Claw machine rentals for events in Puerto Princesa City, Palawan.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Dear Claw PH</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us | Dear Claw PH</title>
+  <meta name="description" content="Learn about Dear Claw PH, a claw machine rental for events in Puerto Princesa City, Palawan." />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__brand" href="home.html">Dear Claw <span>PH</span></a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login / Register</a></li>
+        <li><a class="btn btn--small" href="booking.html">Book Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">About Us</p>
+        <h1>About Dear Claw PH</h1>
+        <p>A small claw machine rental business in Puerto Princesa City.</p>
+      </div>
+    </section>
+
+    <!-- our story (edit this text to tell your own story) -->
+    <section class="section">
+      <div class="container split">
+        <div class="prose reveal">
+          <h2 class="section-title">Our story</h2>
+          <p>
+            Dear Claw PH is a small, local business based in Puerto Princesa City. We rent out
+            a mini claw machine so that birthdays, parties, and celebrations have one more
+            thing to enjoy.
+          </p>
+          <p>
+            Almost everyone knows the feeling of nearly catching a prize. We love seeing that
+            moment happen at an event, with guests cheering each other on.
+          </p>
+          <p>
+            We keep things simple: clear packages, clear prices, and a machine that is ready
+            to play when your guests arrive.
+          </p>
+        </div>
+
+        <!-- replace the div with
+             <img class="hero__art" src="assets/images/about.jpg" alt="Dear Claw PH at an event"> -->
+        <div class="hero__art ph reveal" data-label="About photo"></div>
+      </div>
+    </section>
+
+    <!-- what we offer -->
+    <section class="section section--white">
+      <div class="container split">
+        <div class="reveal">
+          <h2 class="section-title">What we offer</h2>
+          <p class="mt">
+            Every rental comes with a mini claw machine, 4 hours of play, and basic setup.
+            Choose from four packages, including one where you bring your own prizes.
+          </p>
+          <p class="mt"><a class="link-arrow" href="packages.html">See the packages</a></p>
+        </div>
+        <ul class="plain-list reveal">
+          <li>Mini claw machine rental</li>
+          <li>Assorted prizes: plushies, bricks and keychains</li>
+          <li>4 hours of play</li>
+          <li>Basic setup</li>
+          <li>Bring-your-own-prizes option</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- mission -->
+    <section class="section">
+      <div class="container reveal">
+        <p class="eyebrow">Our mission</p>
+        <p class="statement">To bring simple fun and excitement to the special events of Puerto Princesa City.</p>
+      </div>
+    </section>
+
+    <!-- location -->
+    <section class="section section--white">
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">Location</p>
+          <h2 class="section-title">Puerto Princesa City, Palawan</h2>
+          <p class="mt">We serve events within Puerto Princesa City only.</p>
+        </div>
+        <div class="reveal">
+          <p class="notice">Dear Claw PH currently accepts bookings within Puerto Princesa City only.</p>
+          <p class="mt"><a class="btn" href="booking.html">Book Your Event</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Dear Claw <span>PH</span></p>
+        <p class="footer__small">Claw machine rentals for events in Puerto Princesa City, Palawan.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Dear Claw PH</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

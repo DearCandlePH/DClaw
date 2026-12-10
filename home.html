@@ -4,14 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dear Claw PH | Claw Machine Rentals in Puerto Princesa City</title>
-  <meta name="description" content="Dear Claw PH offers claw machine rentals for birthdays, parties, and events in Puerto Princesa City, Palawan." />
+  <meta name="description" content="Claw machine rentals for birthdays, parties, and events in Puerto Princesa City, Palawan." />
+  <script>document.documentElement.classList.add('js');</script>
 
-  <!-- fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- stylesheets (keep this order) -->
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/animation.css" />
@@ -21,25 +20,12 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- navigation bar -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="nav__brand" href="home.html">
-        <!-- replace this svg with your logo later:
-             <img src="assets/logo/logo.png" alt="Dear Claw PH logo"> -->
-        <svg class="nav__logo" viewBox="0 0 48 48" role="img" aria-label="Dear Claw PH logo">
-          <circle cx="24" cy="24" r="22" fill="#F5D5D3" stroke="#D5B17A" stroke-width="2.5"/>
-          <path d="M24 6 V18" stroke="#573528" stroke-width="3" stroke-linecap="round"/>
-          <path d="M24 20 L15 28 Q12 34 18 37" fill="none" stroke="#573528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M24 20 L33 28 Q36 34 30 37" fill="none" stroke="#573528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="24" cy="20" r="4" fill="#E9A5A8" stroke="#573528" stroke-width="2"/>
-        </svg>
-        <span class="nav__name">Dear Claw <em>PH</em></span>
-      </a>
+      <!-- logo: put <img src="assets/logo/logo.png" alt=""> before the name -->
+      <a class="nav__brand" href="home.html">Dear Claw <span>PH</span></a>
 
-      <!-- menu button (phones) -->
-      <button class="nav__toggle" id="navToggle" type="button"
-              aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
 
@@ -61,111 +47,57 @@
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__text reveal">
-          <p class="eyebrow">Claw Machine Rentals for Events</p>
+          <p class="eyebrow">Claw machine rentals for events</p>
           <h1 class="hero__title">Catch a Little Joy</h1>
           <p class="hero__desc">
-            Dear Claw PH brings a cute and exciting claw machine to your birthdays,
-            parties, and celebrations. Your guests play, laugh, and win little prizes.
+            Dear Claw PH brings a mini claw machine to your birthday, party, or celebration.
+            Your guests play, laugh, and take home a prize.
           </p>
           <div class="hero__buttons">
             <a class="btn" href="booking.html">Book Your Event</a>
             <a class="btn btn--outline" href="packages.html">Explore Packages</a>
           </div>
-          <p class="chip"><span aria-hidden="true">📍</span> Puerto Princesa City, Palawan</p>
+          <p class="hero__place">Puerto Princesa City, Palawan</p>
         </div>
 
-        <!-- hero picture: replace with your own photo later
-             <img src="assets/images/hero.jpg" alt="Dear Claw PH claw machine at an event"> -->
-        <div class="hero__art reveal" aria-hidden="true">
-          <svg class="hero__machine" viewBox="0 0 300 420">
-            <rect x="20" y="410" width="50" height="10" rx="5" fill="#C9777C"/>
-            <rect x="230" y="410" width="50" height="10" rx="5" fill="#C9777C"/>
-            <rect x="10" y="10" width="280" height="400" rx="30" fill="#EBA5AA"/>
-            <rect x="18" y="17" width="264" height="386" rx="24" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>
-            <rect x="50" y="26" width="200" height="34" rx="12" fill="#F8EEE8" stroke="#D5B17A" stroke-width="2"/>
-            <text x="150" y="49" text-anchor="middle" font-family="'Playfair Display', serif" font-size="17" font-weight="700" fill="#573528">Dear Claw PH</text>
-            <rect x="34" y="72" width="232" height="226" rx="14" fill="#FFF3EF" stroke="#D5B17A" stroke-width="4"/>
-            <rect x="38" y="262" width="224" height="32" fill="#F2C3C2"/>
-            <rect x="38" y="74" width="224" height="8" fill="#D5B17A"/>
-            <!-- claw -->
-            <g class="hero__claw">
-              <rect x="136" y="72" width="28" height="14" rx="6" fill="#E9A5A8" stroke="#D5B17A" stroke-width="2"/>
-              <line x1="150" y1="86" x2="150" y2="150" stroke="#573528" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="150" cy="152" r="8" fill="#D5B17A" stroke="#573528" stroke-width="2"/>
-              <path d="M150 152 L136 168 Q130 182 142 188" fill="none" stroke="#C9A063" stroke-width="4" stroke-linecap="round"/>
-              <path d="M150 152 L164 168 Q170 182 158 188" fill="none" stroke="#C9A063" stroke-width="4" stroke-linecap="round"/>
-            </g>
-            <!-- toys -->
-            <g transform="translate(80 252)">
-              <circle cx="-12" cy="-26" r="6" fill="#C9967A"/><circle cx="12" cy="-26" r="6" fill="#C9967A"/>
-              <ellipse cx="0" cy="4" rx="16" ry="18" fill="#C9967A"/>
-              <circle cx="0" cy="-14" r="15" fill="#C9967A"/>
-              <ellipse cx="0" cy="-10" rx="6" ry="5" fill="#F8EEE8"/>
-              <circle cx="-5" cy="-17" r="1.8" fill="#573528"/><circle cx="5" cy="-17" r="1.8" fill="#573528"/>
-            </g>
-            <g transform="translate(150 258)">
-              <path d="M0 20 C-28 0 -24 -20 -9 -20 C-4 -20 0 -15 0 -11 C0 -15 4 -20 9 -20 C24 -20 28 0 0 20 Z" fill="#E9A5A8"/>
-            </g>
-            <g transform="translate(215 252)">
-              <circle cx="-12" cy="-26" r="6" fill="#fff"/><circle cx="12" cy="-26" r="6" fill="#fff"/>
-              <ellipse cx="0" cy="4" rx="16" ry="18" fill="#fff"/>
-              <circle cx="0" cy="-14" r="15" fill="#fff"/>
-              <ellipse cx="0" cy="-10" rx="6" ry="5" fill="#F5D5D3"/>
-              <circle cx="-5" cy="-17" r="1.8" fill="#573528"/><circle cx="5" cy="-17" r="1.8" fill="#573528"/>
-            </g>
-            <!-- control panel -->
-            <rect x="34" y="312" width="232" height="76" rx="16" fill="#F5D5D3" stroke="#D5B17A" stroke-width="2"/>
-            <circle cx="80" cy="344" r="9" fill="#E9A5A8" stroke="#fff" stroke-width="2"/>
-            <line x1="80" y1="353" x2="80" y2="368" stroke="#573528" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="140" cy="350" r="13" fill="#E9A5A8" stroke="#D5B17A" stroke-width="3"/>
-            <rect x="184" y="334" width="62" height="40" rx="10" fill="#573528"/>
-          </svg>
-          <span class="deco deco--1">♥</span>
-          <span class="deco deco--2">✦</span>
-          <span class="deco deco--3">♥</span>
-          <span class="deco deco--4">✧</span>
-        </div>
+        <!-- hero photo: replace the div with
+             <img class="hero__art" src="assets/images/hero.jpg" alt="Claw machine at an event"> -->
+        <div class="hero__art ph reveal" data-label="Hero photo"></div>
       </div>
     </section>
 
     <!-- about -->
     <section class="section section--white">
-      <div class="container about">
-        <div class="about__text reveal">
-          <p class="eyebrow">About Dear Claw PH</p>
-          <h2 class="section-title">A little claw machine, a lot of fun</h2>
-          <p>
-            Dear Claw PH is a claw machine rental for events in Puerto Princesa City.
-            We bring the machine, the prizes, and the setup, so you can enjoy your party
-            while your guests have fun trying to catch their favorite plushie.
+      <div class="container split">
+        <div class="reveal">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">Simple fun for your event</h2>
+          <p class="mt">
+            Dear Claw PH is a claw machine rental in Puerto Princesa City. We bring the machine,
+            the prizes, and the setup, so you can enjoy your event while your guests try to
+            catch their favorite prize.
           </p>
-          <p>
-            From kids' birthdays to corporate events, our claw machine gives everyone
-            something to smile about.
-          </p>
-          <a class="link-arrow" href="about.html">Read our story →</a>
+          <p class="mt"><a class="link-arrow" href="about.html">Read our story</a></p>
         </div>
-        <div class="about__cards reveal">
-          <div class="mini-card"><span aria-hidden="true">🎈</span> Birthdays</div>
-          <div class="mini-card"><span aria-hidden="true">🎉</span> Parties</div>
-          <div class="mini-card"><span aria-hidden="true">🥂</span> Celebrations</div>
-          <div class="mini-card"><span aria-hidden="true">💼</span> Corporate events</div>
-        </div>
+        <ul class="plain-list reveal">
+          <li>Birthdays</li>
+          <li>Parties</li>
+          <li>Celebrations</li>
+          <li>Corporate events</li>
+        </ul>
       </div>
     </section>
 
-    <!-- featured packages -->
+    <!-- packages -->
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Rental Packages</p>
-          <h2 class="section-title">Pick your treat</h2>
+          <p class="eyebrow">Packages</p>
+          <h2 class="section-title">Rental packages</h2>
           <p>Every package includes a mini claw machine, 4 hours of play, and basic setup.</p>
         </div>
 
         <div class="grid grid--4">
-
-          <!-- tiny treat -->
           <article class="package reveal">
             <h3 class="package__name">Tiny Treat</h3>
             <p class="package__price">₱2,500</p>
@@ -174,15 +106,14 @@
               <li>20 assorted prizes</li>
               <li>4 hours of play</li>
             </ul>
-            <div class="package__buttons">
+            <div class="package__actions">
               <a class="btn btn--small" href="booking.html?package=tiny-treat">Book Now</a>
               <a class="btn btn--small btn--outline" href="packages.html#tiny-treat">View Details</a>
             </div>
           </article>
 
-          <!-- sweet treat (most popular) -->
           <article class="package package--popular reveal">
-            <span class="ribbon">Most Popular</span>
+            <span class="package__tag">Most popular</span>
             <h3 class="package__name">Sweet Treat</h3>
             <p class="package__price">₱3,500</p>
             <ul class="package__list">
@@ -190,13 +121,12 @@
               <li>40 assorted prizes</li>
               <li>4 hours of play</li>
             </ul>
-            <div class="package__buttons">
+            <div class="package__actions">
               <a class="btn btn--small" href="booking.html?package=sweet-treat">Book Now</a>
               <a class="btn btn--small btn--outline" href="packages.html#sweet-treat">View Details</a>
             </div>
           </article>
 
-          <!-- party treat -->
           <article class="package reveal">
             <h3 class="package__name">Party Treat</h3>
             <p class="package__price">₱4,500</p>
@@ -205,23 +135,21 @@
               <li>60 assorted prizes</li>
               <li>4 hours of play</li>
             </ul>
-            <div class="package__buttons">
+            <div class="package__actions">
               <a class="btn btn--small" href="booking.html?package=party-treat">Book Now</a>
               <a class="btn btn--small btn--outline" href="packages.html#party-treat">View Details</a>
             </div>
           </article>
 
-          <!-- little treat -->
           <article class="package reveal">
             <h3 class="package__name">Little Treat</h3>
             <p class="package__price">₱2,000</p>
-            <p class="package__note">Bring Your Own Prizes</p>
             <ul class="package__list">
               <li>1 Mini Claw Machine</li>
-              <li>Client-provided prizes</li>
+              <li>Bring your own prizes</li>
               <li>4 hours of play</li>
             </ul>
-            <div class="package__buttons">
+            <div class="package__actions">
               <a class="btn btn--small" href="booking.html?package=little-treat">Book Now</a>
               <a class="btn btn--small btn--outline" href="packages.html#little-treat">View Details</a>
             </div>
@@ -231,31 +159,31 @@
     </section>
 
     <!-- why choose us -->
-    <section class="section section--soft">
+    <section class="section section--white">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow">Why Choose Us</p>
-          <h2 class="section-title">Why choose Dear Claw PH?</h2>
+          <p class="eyebrow">Why Dear Claw PH</p>
+          <h2 class="section-title">Why book with us</h2>
         </div>
 
         <div class="grid grid--4">
           <div class="feature reveal">
-            <span class="feature__icon" aria-hidden="true">🎮</span>
+            <span class="feature__num">01</span>
             <h3>Fun entertainment</h3>
-            <p>A claw machine that guests of all ages enjoy.</p>
+            <p>A game guests of all ages can enjoy.</p>
           </div>
           <div class="feature reveal">
-            <span class="feature__icon" aria-hidden="true">📸</span>
+            <span class="feature__num">02</span>
             <h3>Memorable events</h3>
-            <p>Little moments your guests will talk about long after the party.</p>
+            <p>One more thing your guests will remember.</p>
           </div>
           <div class="feature reveal">
-            <span class="feature__icon" aria-hidden="true">🎀</span>
+            <span class="feature__num">03</span>
             <h3>Different packages</h3>
-            <p>Choose the package that fits your event and your budget.</p>
+            <p>Pick the one that fits your event and budget.</p>
           </div>
           <div class="feature reveal">
-            <span class="feature__icon" aria-hidden="true">🧸</span>
+            <span class="feature__num">04</span>
             <h3>Cute prizes</h3>
             <p>Plushies, bricks, and keychains to win.</p>
           </div>
@@ -268,43 +196,40 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Gallery</p>
-          <h2 class="section-title">Moments from our events</h2>
+          <h2 class="section-title">From our events</h2>
         </div>
 
-        <!-- placeholders: replace each one with a photo, for example
-             <img src="assets/images/gallery-1.jpg" alt="Claw machine at a birthday party"> -->
+        <!-- replace each div with
+             <img class="preview__media" src="assets/images/gallery-1.jpg" alt="Describe the photo"> -->
         <div class="preview-grid">
-          <div class="preview reveal preview--a"><span aria-hidden="true">🧸</span><p>Our Claw Machines</p></div>
-          <div class="preview reveal preview--b"><span aria-hidden="true">🎈</span><p>Event Setups</p></div>
-          <div class="preview reveal preview--c"><span aria-hidden="true">🎀</span><p>Plushies and Prizes</p></div>
-          <div class="preview reveal preview--d"><span aria-hidden="true">🎉</span><p>Previous Events</p></div>
+          <figure class="preview reveal"><div class="preview__media ph" data-label="Photo"></div><figcaption>Our claw machines</figcaption></figure>
+          <figure class="preview reveal"><div class="preview__media ph" data-label="Photo"></div><figcaption>Event setups</figcaption></figure>
+          <figure class="preview reveal"><div class="preview__media ph" data-label="Photo"></div><figcaption>Plushies and prizes</figcaption></figure>
+          <figure class="preview reveal"><div class="preview__media ph" data-label="Photo"></div><figcaption>Previous events</figcaption></figure>
         </div>
 
-        <p class="center reveal"><a class="btn btn--outline" href="gallery.html">View Full Gallery</a></p>
+        <p class="center reveal"><a class="btn btn--outline" href="gallery.html">View Gallery</a></p>
       </div>
     </section>
 
     <!-- call to action -->
     <section class="cta">
-      <div class="container cta__inner reveal">
+      <div class="container reveal">
         <h2>Make your event extra fun with Dear Claw PH!</h2>
-        <p>Now accepting bookings within Puerto Princesa City.</p>
-        <a class="btn btn--white" href="booking.html">Book Your Event</a>
+        <p>We accept bookings within Puerto Princesa City.</p>
+        <a class="btn" href="booking.html">Book Your Event</a>
       </div>
     </section>
   </main>
 
-  <!-- footer -->
   <footer class="footer">
     <div class="container footer__grid">
       <div>
-        <p class="footer__brand">Dear Claw <em>PH</em></p>
-        <p class="footer__tag">Catch a Little Joy</p>
-        <p class="footer__small">Claw machine rentals for events.</p>
+        <p class="footer__brand">Dear Claw <span>PH</span></p>
+        <p class="footer__small">Claw machine rentals for events in Puerto Princesa City, Palawan.</p>
       </div>
-
       <div>
-        <h3>Explore</h3>
+        <h3>Pages</h3>
         <ul>
           <li><a href="home.html">Home</a></li>
           <li><a href="packages.html">Packages</a></li>
@@ -314,20 +239,16 @@
           <li><a href="booking.html">Book Now</a></li>
         </ul>
       </div>
-
       <div>
-        <h3>Find us</h3>
+        <h3>Follow</h3>
         <ul>
-          <!-- put your real links here later (replace the # ) -->
+          <!-- replace the # with your real links -->
           <li><a href="#">Facebook</a></li>
           <li><a href="#">Instagram</a></li>
-          <li>Puerto Princesa City, Palawan</li>
-          <li><a href="contact.html">Contact details</a></li>
         </ul>
       </div>
     </div>
-
-    <p class="footer__copy">© <span id="year">2026</span> Dear Claw PH. All rights reserved.</p>
+    <p class="footer__copy">© <span id="year">2026</span> Dear Claw PH</p>
   </footer>
 
   <script src="js/main.js"></script>

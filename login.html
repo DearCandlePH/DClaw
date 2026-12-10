@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | Dear Claw PH</title>
+  <meta name="description" content="Login to your Dear Claw PH account." />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animation.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="nav__brand" href="home.html">Dear Claw <span>PH</span></a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="packages.html">Packages</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login / Register</a></li>
+        <li><a class="btn btn--small" href="booking.html">Book Now</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="auth">
+      <div class="container">
+        <div class="auth__card">
+          <p class="eyebrow">Welcome back</p>
+          <h1>Login</h1>
+
+          <form id="loginForm" class="form form--tight" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email address</label>
+              <input id="loginEmail" name="email" type="email" autocomplete="email" aria-describedby="loginEmailError" />
+              <p class="error" id="loginEmailError"></p>
+            </div>
+
+            <div class="field">
+              <label for="loginPassword">Password</label>
+              <div class="pw">
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" aria-describedby="loginPasswordError" />
+                <button class="pw__btn" type="button" data-target="loginPassword" aria-label="Show password">Show</button>
+              </div>
+              <p class="error" id="loginPasswordError"></p>
+            </div>
+
+            <div class="auth__row">
+              <label class="check">
+                <input type="checkbox" id="remember" name="remember" />
+                <span>Remember me</span>
+              </label>
+              <button class="linkbtn" type="button" id="forgotBtn">Forgot password?</button>
+            </div>
+
+            <button class="btn btn--block" type="submit">Login</button>
+
+            <div class="status" id="status" role="status" hidden>
+              <span id="statusText"></span>
+              <a id="statusLink" href="account.html" hidden>View demo account</a>
+            </div>
+          </form>
+
+          <p class="auth__alt">New here? <a href="register.html">Create an account</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Dear Claw <span>PH</span></p>
+        <p class="footer__small">Claw machine rentals for events in Puerto Princesa City, Palawan.</p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="packages.html">Packages</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year">2026</span> Dear Claw PH</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
