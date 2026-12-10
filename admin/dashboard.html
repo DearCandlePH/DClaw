@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Admin Dashboard | Dear Claw PH</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- the ../ means "go up one folder" -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+
+<body>
+  <a class="skip-link" href="#adminMain">Skip to content</a>
+
+  <header class="admin__bar">
+    <div class="container admin__bar-inner">
+      <p class="admin__brand">Dear Claw <span>PH</span> Admin</p>
+      <a href="../home.html">Back to website</a>
+    </div>
+  </header>
+
+  <div class="admin__banner">
+    <div class="container">
+      <strong>Prototype.</strong> This page is not secured and shows sample data only.
+      Changes reset when you reload the page. Real login and permissions will be added with the backend.
+    </div>
+  </div>
+
+  <div class="container admin__body">
+
+    <nav class="admin__nav" aria-label="Admin sections">
+      <button class="admin__tab" type="button" data-view="overview" aria-current="page">Overview</button>
+      <button class="admin__tab" type="button" data-view="bookings">Bookings</button>
+      <button class="admin__tab" type="button" data-view="customers">Customers</button>
+      <button class="admin__tab" type="button" data-view="packages">Packages</button>
+      <button class="admin__tab" type="button" data-view="calendar">Calendar</button>
+      <button class="admin__tab" type="button" data-view="payments">Payments</button>
+    </nav>
+
+    <main id="adminMain" class="admin__main">
+
+      <!-- overview -->
+      <section class="view" id="view-overview">
+        <h1 class="admin__title" tabindex="-1">Overview</h1>
+
+        <div class="stats">
+          <div class="stat"><p class="stat__num" id="statTotal">0</p><p class="stat__label">Total bookings</p></div>
+          <div class="stat"><p class="stat__num" id="statPending">0</p><p class="stat__label">Pending requests</p></div>
+          <div class="stat"><p class="stat__num" id="statConfirmed">0</p><p class="stat__label">Confirmed bookings</p></div>
+          <div class="stat"><p class="stat__num" id="statUpcoming">0</p><p class="stat__label">Upcoming events</p></div>
+        </div>
+
+        <div class="panels">
+          <div class="panel">
+            <h2 class="panel__title">Needs attention</h2>
+            <p class="attn">
+              <button class="linkbtn" type="button" id="attnPending" data-go="bookings" data-filter="Pending"></button>
+              <button class="linkbtn" type="button" id="attnPayments" data-go="payments"></button>
+            </p>
+          </div>
+          <div class="panel">
+            <h2 class="panel__title">Upcoming events</h2>
+            <ul class="list" id="upcomingList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- bookings -->
+      <section class="view" id="view-bookings" hidden>
+        <h1 class="admin__title" tabindex="-1">Bookings</h1>
+
+        <div class="toolbar">
+          <label for="statusFilter"><strong>Filter by status</strong></label>
+          <select id="statusFilter" class="select-sm">
+            <option value="all">All</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">Booking requests</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Customer</th>
+                <th scope="col">Package</th>
+                <th scope="col">Date and time</th>
+                <th scope="col">Status</th>
+                <th scope="col">Update status</th>
+                <th scope="col"><span class="sr-only">Details</span></th>
+              </tr>
+            </thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="bookingsEmpty" hidden>No bookings with this status.</p>
+      </section>
+
+      <!-- customers -->
+      <section class="view" id="view-customers" hidden>
+        <h1 class="admin__title" tabindex="-1">Customers</h1>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="sr-only">Customers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Email</th>
+                <th scope="col">Contact number</th>
+                <th scope="col">Bookings</th>
+                <th scope="col">Latest event</th>
+              </tr>
+            </thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- packages -->
+      <section class="view" id="view-packages" hidden>
+        <h1 class="admin__title" tabindex="-1">Packages</h1>
+        <p class="notice notice--demo">Changes here only affect this demo page. They do not change the public website.</p>
+        <div class="table-wrap mt">
+          <table class="table">
+            <caption class="sr-only">Packages</caption>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Prizes</th>
+                <th scope="col">Price (₱)</th>
+                <th scope="col">Availability</th>
+                <th scope="col"><span class="sr-only">Save</span></th>
+              </tr>
+            </thead>
+            <tbody id="packagesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- calendar -->
+      <section class="view" id="view-calendar" hidden>
+        <h1 class="admin__title" tabindex="-1">Calendar</h1>
+        <p class="mt">Select a date to block it, and select it again to make it available. Dates with a confirmed booking cannot be blocked.</p>
+
+        <div class="cal-layout mt">
+          <div class="calendar">
+            <div class="cal__head">
+              <button class="cal__nav" id="adminCalPrev" type="button" aria-label="Previous month">&#8249;</button>
+              <p class="cal__title" id="adminCalTitle" aria-live="polite"></p>
+              <button class="cal__nav" id="adminCalNext" type="button" aria-label="Next month">&#8250;</button>
+            </div>
+            <div class="cal__grid" id="adminCalGrid"></div>
+            <ul class="cal-key">
+              <li class="cal-key__item cal-key__item--available">Available</li>
+              <li class="cal-key__item cal-key__item--unavailable">Blocked</li>
+              <li class="cal-key__item cal-key__item--booked">Booked</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <h2 class="panel__title">Blocked dates</h2>
+            <ul class="blocked" id="blockedList"></ul>
+            <p class="empty" id="blockedEmpty" hidden>No blocked dates.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- payments -->
+      <section class="view" id="view-payments" hidden>
+        <h1 class="admin__title" tabindex="-1">Payments</h1>
+        <p>Bookings waiting for a 50% deposit. Verify a payment only after you have checked that the money was received.</p>
+        <div class="pay-list mt" id="payList"></div>
+        <p class="empty" id="payEmpty" hidden>No payments waiting.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- booking details -->
+  <dialog class="modal modal--wide" id="detailDialog" aria-labelledby="detailTitle">
+    <form method="dialog">
+      <h2 id="detailTitle">Booking</h2>
+      <dl class="info" id="detailList"></dl>
+      <div class="modal__actions">
+        <button class="btn btn--small" value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- confirmation -->
+  <dialog class="modal" id="confirmDialog" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <h2 id="confirmTitle">Are you sure?</h2>
+      <p id="confirmMessage"></p>
+      <div class="modal__actions">
+        <button class="btn btn--small btn--outline" value="cancel">Cancel</button>
+        <button class="btn btn--small" value="ok" id="confirmOk">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../js/admin.js"></script>
+</body>
+</html>
