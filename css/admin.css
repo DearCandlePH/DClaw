@@ -158,12 +158,26 @@
   .attn { flex-direction: row; gap: 24px; }
 }
 
+/* wider admin page */
+.admin__bar .container,
+.admin__banner .container,
+.admin__body { width: min(1280px, 100% - 40px); }
+
+/* keep table cells on one line */
+.table { min-width: 0; }
+.table th, .table td { white-space: nowrap; padding: 12px; }
+
+/* desktop */
 @media (min-width: 900px) {
-  .admin__body { grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
-  .admin__nav { flex-direction: column; overflow: visible; position: sticky; top: 24px; }
-  .admin__tab { text-align: left; border-radius: 10px; }
   .stats { grid-template-columns: repeat(4, 1fr); }
   .panels { grid-template-columns: 1fr 1fr; }
   .cal-layout { grid-template-columns: minmax(0, 380px) 1fr; align-items: start; }
   .pay-list { grid-template-columns: 1fr 1fr; }
+}
+
+/* very wide screens: menu on the left side */
+@media (min-width: 1500px) {
+  .admin__body { grid-template-columns: 200px 1fr; gap: 32px; align-items: start; }
+  .admin__nav { flex-direction: column; overflow: visible; position: sticky; top: 24px; }
+  .admin__tab { text-align: left; border-radius: 10px; }
 }
